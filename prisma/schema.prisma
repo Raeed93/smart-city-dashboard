@@ -1,0 +1,28 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model WasteBin {
+  id        Int      @id @default(autoincrement())
+  location  String
+  fillLevel Int      // percentage 0-100
+  updatedAt DateTime @updatedAt
+}
+
+model TrafficSensor {
+  id         Int      @id @default(autoincrement())
+  location   String
+  vehicleCount Int
+  updatedAt  DateTime @updatedAt
+}
