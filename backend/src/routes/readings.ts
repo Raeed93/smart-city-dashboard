@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import prisma from '../lib/prisma';
-import { io } from '../lib/index'; // only if you used index export for io
+import { io } from '../index'; // only if you used index export for io
 
 
 const router = Router();
